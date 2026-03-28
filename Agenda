@@ -1,0 +1,56 @@
+mutable struct Tarea
+    id::Int
+    desc::String
+    finalizada::Bool
+end
+
+agenda = Tarea[]
+
+function mostrar_menu()
+    println("\n Agenda de Tareas en Julia")
+    println("1. Agregar tarea")
+    println("2. Ver tareas")
+    println("3. Marcar como finalizada")
+    println("4. Eliminar tarea")
+    println("5. Salir")
+    print("Selecciona una opción: ")
+end
+
+while true
+    mostrar_menu()
+    opcion = readline()
+
+    if opcion == "1"
+        print("¿Qué tienes que hacer?: ")
+        d = readline()
+        push!(agenda, Tarea(length(agenda) + 1, d, false))
+        println("¡Anotado!")
+
+    elseif opcion == "2"
+        println("\nTu lista actual:")
+        for t in agenda
+            estado = t.finalizada ? "[X]" : "[ ]"
+            println("$(t.id). $estado $(t.desc)")
+        end
+
+    elseif opcion == "3"
+        print("ID de la tarea completada: ")
+        id = parse(Int, readline())
+        for t in agenda
+            if t.id == id t.finalizada = true end
+        end
+        println("¡Excelente trabajo!")
+
+    elseif opcion == "4"
+        print("ID de la tarea a borrar: ")
+        id = parse(Int, readline())
+        filter!(t -> t.id != id, agenda)
+        println("Tarea borrada.")
+
+    elseif opcion == "5"
+        println("¡Adiós! Que tengas un buen día.")
+        break
+    else
+        println("Opción no válida.")
+    end
+end
